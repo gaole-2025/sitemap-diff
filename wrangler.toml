@@ -2,19 +2,33 @@ name = "site-bot"
 main = "src/index.js"
 compatibility_date = "2024-01-01"
 
-# 定时任务配置 - 每小时执行一次
+# 定时任务配置 - 2小时轮询6批次 + 每日报告
 [triggers]
-crons = ["0 * * * *"]
+crons = [
+  "0 */2 * * *",     # 偶数小时 00:00 - 第1批（网站1-17）
+  "20 */2 * * *",    # 偶数小时 00:20 - 第2批（网站18-34）  
+  "40 */2 * * *",    # 偶数小时 00:40 - 第3批（网站35-51）
+  "10 1-23/2 * * *", # 奇数小时 01:10 - 第4批（网站52-68）
+  "30 1-23/2 * * *", # 奇数小时 01:30 - 第5批（网站69-85）
+  "50 1-23/2 * * *", # 奇数小时 01:50 - 第6批（网站86-100）
+  "0 20 * * *"       # 每天20:00 - 每日报告（北京时间04:00）
+] 
 
 # KV 存储配置
 [[kv_namespaces]]
 binding = "SITEMAP_STORAGE"
-id = "b2137387b6694751a90fe06710f64b73"
-preview_id = "67f4101142c74a458cbfdf1405f7a06a"
+id = "d5d1a14fb1ea42df857ad2e97e8ddce9"
+preview_id = "d5d1a14fb1ea42df857ad2e97e8ddce9"
 
 # 环境变量
 [vars]
 NODE_ENV = "production"
+# 邮件配置
+EMAIL_TO = "le13107621169@gmail.com"
+RESEND_API_KEY = "re_fbM1HZdw_32xRjDaD53ppBiZURsjHHZjD"
+EMAIL_FROM = "Site Bot <onboarding@resend.dev>"
+# 管理认证
+ADMIN_TOKEN = "admin123456"
 
 # 生产环境配置
 [env.production]
